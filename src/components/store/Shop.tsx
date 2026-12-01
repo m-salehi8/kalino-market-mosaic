@@ -32,7 +32,7 @@ export function Shop({ category, query }: { category: string; query: string }) {
   ];
 
   return (
-    <>
+    <div className="shop-view">
       <div className="breadcrumb"><a href="#home">خانه</a> / فروشگاه</div>
       <h1 className="page-title">{query ? "نتایج جست‌وجو" : heading}</h1>
       <p>{query ? `«${query}» · ` : ""}{faNumber.format(items.length)} محصول</p>
@@ -70,6 +70,6 @@ export function Shop({ category, query }: { category: string; query: string }) {
           <a className="primary" href="#shop">همهٔ محصولات</a>
         </div>
       )}
-    </>
+    </div>
   );
 }

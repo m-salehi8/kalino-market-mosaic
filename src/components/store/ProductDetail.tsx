@@ -6,6 +6,7 @@ import { Icon } from "./Icon";
 import { Money } from "./Money";
 import { PartnerStrip } from "./PartnerStrip";
 import { ProductGrid } from "./ProductCard";
+import { ServiceHighlights } from "./ServiceHighlights";
 import { useStore } from "./StoreContext";
 
 function Reviews({ product }: { product: Product }) {
@@ -131,6 +132,7 @@ export function ProductDetail({ id }: { id: string }) {
           <span className="category-label">{categories[product.category].name} · <bdi>{product.brand}</bdi></span>
           <h1 className="page-title">{product.title}</h1>
           <p>{product.desc}</p>
+          <ServiceHighlights compact />
           <section className="specs">
             <h2>مشخصات فنی</h2>
             <dl>
@@ -158,6 +160,7 @@ export function ProductDetail({ id }: { id: string }) {
           )}
           <div className="detail-purchase">
             <div className="detail-price">
+              <span className="detail-price-label">قیمت برای شما</span>
               {product.old && <del className="old-price">{faNumber.format(product.old)} تومان</del>}
               <Money amount={product.price} />
             </div>

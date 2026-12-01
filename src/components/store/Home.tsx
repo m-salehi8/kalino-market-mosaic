@@ -4,6 +4,7 @@ import { Icon } from "./Icon";
 import { Money } from "./Money";
 import { PartnerStrip } from "./PartnerStrip";
 import { ProductGrid } from "./ProductCard";
+import { ServiceHighlights } from "./ServiceHighlights";
 
 export function Home() {
   const featured = productById("bank") ?? products[0];
@@ -29,6 +30,8 @@ export function Home() {
           />
         </div>
       </section>
+
+      <ServiceHighlights />
 
       <section className="section categories-section">
         <div className="section-head">

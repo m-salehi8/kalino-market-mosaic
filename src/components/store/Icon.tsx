@@ -1,6 +1,7 @@
 import {
   ChevronDown,
   CreditCard,
+  Headphones,
   Heart,
   Home,
   LayoutGrid,
@@ -8,10 +9,12 @@ import {
   Minus,
   Plus,
   Search,
+  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Star,
   Store,
+  Truck,
   User,
   X,
   Zap,
@@ -35,6 +38,9 @@ const icons = {
   user: User,
   pin: MapPin,
   bolt: Zap,
+  truck: Truck,
+  shield: ShieldCheck,
+  support: Headphones,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;

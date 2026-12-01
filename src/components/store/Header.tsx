@@ -69,7 +69,7 @@ export function Header({ page, category, query }: { page: string; category: stri
             <button type="button" className="cart-button" aria-label="سبد خرید" onClick={() => openPanel("cart")}>
               <Icon name="bag" />
               <span className="cart-label">سبد خرید</span>
-              <span className="count">{faNumber.format(count)}</span>
+              {count > 0 && <span className="count">{faNumber.format(count)}</span>}
             </button>
           </div>
         </div>
