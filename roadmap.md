@@ -7,3 +7,5 @@
 - [x] Audit visual parity, metadata, and accessibility; commit the finished project.
 - [x] Refresh the visual design with a mobile-first layout, clearer product discovery, and more accessible purchase controls.
 - [x] Verify the updated home, shop, product, cart, and checkout flows on mobile and desktop; commit the redesign.
+- [x] Make the mobile home banner compact and move products into the first screen.
+- [x] Verify the revised mobile home at the user's viewport and on desktop, then commit.

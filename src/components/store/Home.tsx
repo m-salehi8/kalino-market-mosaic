@@ -11,7 +11,7 @@ export function Home() {
   if (!featured) return null;
 
   return (
-    <>
+    <div className="home-view">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <span className="hero-kicker"><Icon name="bolt" /> پاوربانک و شارژر</span>
@@ -69,6 +69,6 @@ export function Home() {
         </div>
         <ProductGrid items={products} />
       </section>
-    </>
+    </div>
   );
 }
