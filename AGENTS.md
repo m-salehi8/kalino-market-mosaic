@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- The storefront is a client-side hash-routed React application; keep its catalog and commerce state in shared modules so deep links and all controls use the same data.
+
