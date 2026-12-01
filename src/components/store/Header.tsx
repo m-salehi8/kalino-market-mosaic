@@ -23,9 +23,19 @@ export function Wordmark({ footer = false }: { footer?: boolean }) {
 export function Header({ page, category, query }: { page: string; category: string; query: string }) {
   const { cart, openPanel } = useStore();
   const [search, setSearch] = useState(query);
+  const [scrolled, setScrolled] = useState(false);
   const count = cartQuantity(cart);
 
   useEffect(() => setSearch(query), [query]);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function submitSearch(event: FormEvent) {
     event.preventDefault();
@@ -37,9 +47,12 @@ export function Header({ page, category, query }: { page: string; category: stri
     <>
       <a className="skip" href="#content">رفتن به محتوای اصلی</a>
       <div className="topline">
-        <Icon name="spark" /> کالینو، فروشگاه اکسسوری موبایل، ابزار و پوشاک
+        <Icon name="spark" />
+        <span>کالینو، فروشگاه اکسسوری موبایل، ابزار و پوشاک</span>
+        <span className="topline-sep" aria-hidden="true" />
+        <span>ارسال سریع به سراسر کشور</span>
       </div>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="shell header-main">
           <Wordmark />
           <form id="search-form" role="search" onSubmit={submitSearch}>
@@ -91,6 +104,21 @@ export function Header({ page, category, query }: { page: string; category: stri
           </a>
         </nav>
       </header>
+      {page === "home" && (
+        <nav className="mobile-cats" aria-label="دسته‌بندی‌های سریع">
+          <a href="#shop" aria-current={page === "shop" && !category ? "page" : undefined}>
+            <Icon name="grid" /> همه
+          </a>
+          {Object.entries(categories).map(([id, item]) => (
+            <a key={id} href={`#shop/${id}`}>
+              {item.short}
+            </a>
+          ))}
+          <a href="#shop/deals">
+            <Icon name="bolt" /> ویژه
+          </a>
+        </nav>
+      )}
     </>
   );
 }
